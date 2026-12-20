@@ -12,6 +12,8 @@ const Mode = @import("mode.zig").Mode;
 
 const assert = std.debug.assert;
 
+pub const std_options: std.Options = .{ .signal_stack_size = null };
+
 const Native = struct {
     pub const App = umbra.App;
     pub const Client = nimble.remote.Client;
@@ -31,24 +33,21 @@ comptime {
 }
 
 pub fn run(comptime mode: Mode) u8 {
-    const Application = ApplicationType(Native, mode);
-    var core: arc.Core = undefined;
+    const static = struct {
+        var application: ApplicationType(Native, mode) = undefined;
+        var core: arc.Core = undefined;
+    };
+
     var rotating_file: arc.RotatingFile = undefined;
     var threaded: std.Io.Threaded = .init_single_threaded;
     const io = threaded.io();
     const rotating = init_rotating(io, &rotating_file, mode);
     defer if (rotating) |file| file.deinit(io);
 
-    const logger = if (rotating) |file| init_logger(io, &core, file) else null;
+    const logger = if (rotating) |file| init_logger(io, &static.core, file) else null;
     defer if (logger) |log| flush(log);
 
-    const application = std.heap.page_allocator.create(Application) catch |err| {
-        report(logger, "Unable to initialise the application", err);
-
-        return exit_failure;
-    };
-
-    defer std.heap.page_allocator.destroy(application);
+    const application = &static.application;
 
     application.init(io, logger) catch |err| {
         report(logger, "Unable to initialise the application", err);

@@ -5,6 +5,7 @@ const mantra = @import("mantra");
 const assert = std.debug.assert;
 
 const Device = mantra.Device;
+const Symbol = u8;
 
 const limits = mantra.limits;
 
@@ -125,7 +126,13 @@ fn levenshtein_distance(source: []const u8, target: []const u8) u32 {
     return result;
 }
 
-fn fill_row(prev_row: []const u32, curr_row: []u32, short: []const u8, symbol: u8, col: u32) void {
+fn fill_row(
+    prev_row: []const u32,
+    curr_row: []u32,
+    short: []const u8,
+    symbol: Symbol,
+    col: u32,
+) void {
     assert(prev_row.len >= col);
     assert(curr_row.len >= col);
     assert(prev_row.ptr != curr_row.ptr);

@@ -38,6 +38,8 @@ const DeviceState = struct {
     }
 
     fn set_name(state: *DeviceState, name: ?[]const u8) void {
+        if (name) |value| assert(value.len <= std.math.maxInt(u32));
+
         const value = name orelse {
             state.name_length = 0;
 

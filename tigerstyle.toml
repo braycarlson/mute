@@ -1,1 +1,2 @@
 extend_select = ["TS022", "TS026"]
+parameter_exempt_types = ["Argb", "Symbol"]

@@ -6,6 +6,7 @@ const rect = @import("rect.zig");
 
 const assert = std.debug.assert;
 
+const Argb = u32;
 const Face = font.Face;
 const Point = rect.Point;
 const Rect = rect.Rect;
@@ -228,7 +229,7 @@ pub const Canvas = struct {
         }
     }
 
-    fn blend(canvas: *Canvas, x: i32, y: i32, color: u32, coverage: f32) void {
+    fn blend(canvas: *Canvas, x: i32, y: i32, color: Argb, coverage: f32) void {
         assert(rect.is_coordinate(x));
         assert(rect.is_coordinate(y));
         assert(coverage >= 0.0);

@@ -145,22 +145,19 @@ pub const Config = struct {
     };
 
     pub fn init(config: *Config, io: std.Io) void {
-        config.* = .{
-            .capture = .{
-                .hotkey = default_binding(capture_hotkey_default),
-                .volume = capture_volume_default,
-            },
-            .content = undefined,
-            .diagnostic = null,
-            .document = undefined,
-            .io = io,
-            .path = @splat(0),
-            .path_length = 0,
-            .render = .{
-                .hotkey = default_binding(render_hotkey_default),
-                .volume = render_volume_default,
-            },
-            .scratch = undefined,
+        config.capture = .{
+            .hotkey = default_binding(capture_hotkey_default),
+            .volume = capture_volume_default,
+        };
+
+        config.diagnostic = null;
+        config.io = io;
+        config.path = @splat(0);
+        config.path_length = 0;
+
+        config.render = .{
+            .hotkey = default_binding(render_hotkey_default),
+            .volume = render_volume_default,
         };
 
         assert(config.get_path() == null);
